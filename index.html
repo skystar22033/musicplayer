@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="music-player-container">
+        <!-- Header -->
+        <header class="player-header">
+            <div class="header-content">
+                <h1><i class="fas fa-music"></i> Harmony Player</h1>
+                <p>Your perfect music companion</p>
+            </div>
+            <div class="theme-controls">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="visualizerToggle" class="visualizer-btn">
+                    <i class="fas fa-wave-square"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Player -->
+        <div class="main-player">
+            <!-- Album Art Section -->
+            <div class="album-section">
+                <div class="album-art-container">
+                    <img id="albumArt" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Album Art">
+                    <div class="album-overlay">
+                        <div class="vinyl-record" id="vinylRecord">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Visualizer -->
+                <div class="visualizer" id="visualizer">
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                    <div class="visualizer-bar"></div>
+                </div>
+            </div>
+
+            <!-- Song Info -->
+            <div class="song-info">
+                <h2 id="songTitle">Blinding Lights</h2>
+                <p id="songArtist">The Weeknd</p>
+                <div class="song-album">
+                    <span id="songAlbum">After Hours</span>
+                    <span class="song-year">• 2020</span>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">3:20</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress" id="progress"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="player-controls">
+                <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                    <i class="fas fa-random"></i>
+                </button>
+                
+                <button class="control-btn" id="prevBtn" title="Previous">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                
+                <button class="control-btn play-pause" id="playPauseBtn" title="Play">
+                    <i class="fas fa-play" id="playIcon"></i>
+                    <i class="fas fa-pause" id="pauseIcon"></i>
+                </button>
+                
+                <button class="control-btn" id="nextBtn" title="Next">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                
+                <button class="control-btn" id="repeatBtn" title="Repeat">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-section">
+                <button class="volume-btn" id="muteBtn" title="Mute">
+                    <i class="fas fa-volume-up" id="volumeIcon"></i>
+                </button>
+                <div class="volume-container">
+                    <div class="volume-bar" id="volumeBar">
+                        <div class="volume-level" id="volumeLevel"></div>
+                        <div class="volume-handle" id="volumeHandle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Features -->
+            <div class="extra-features">
+                <button class="feature-btn" id="lyricsBtn" title="Lyrics">
+                    <i class="fas fa-microphone"></i>
+                    <span>Lyrics</span>
+                </button>
+                <button class="feature-btn" id="queueBtn" title="Queue">
+                    <i class="fas fa-list"></i>
+                    <span>Queue</span>
+                </button>
+                <button class="feature-btn" id="favoriteBtn" title="Add to Favorites">
+                    <i class="far fa-heart"></i>
+                    <span>Favorite</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Playlist Section -->
+        <div class="playlist-section">
+            <div class="playlist-header">
+                <h3><i class="fas fa-list-music"></i> Playlist</h3>
+                <div class="playlist-controls">
+                    <button id="autoplayToggle" class="autoplay-btn" title="Autoplay">
+                        <i class="fas fa-infinity"></i>
+                        <span>Autoplay</span>
+                    </button>
+                    <button id="clearQueueBtn" class="clear-btn" title="Clear Queue">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="playlist-container">
+                <div class="playlist" id="playlist">
+                    <!-- Playlist items will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="playlist-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalSongs">8</span>
+                    <span class="stat-label">Songs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="totalDuration">28:45</span>
+                    <span class="stat-label">Total Time</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lyrics Modal -->
+        <div class="lyrics-modal" id="lyricsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Lyrics</h3>
+                    <button class="close-btn" id="closeLyrics">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="lyrics-content" id="lyricsContent">
+                    <p>Loading lyrics...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Queue Modal -->
+        <div class="queue-modal" id="queueModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Current Queue</h3>
+                    <button class="close-btn" id="closeQueue">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="queue-content" id="queueContent">
+                    <!-- Queue items will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
